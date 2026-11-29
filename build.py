@@ -305,7 +305,10 @@ def build():
     P.R = ""
     room_cards = "".join(f"""
       <a class="camp_card" href="{u(r['slug'])}">
-        <div class="ca_img_w">{img(r['card'], r['name'])}</div>
+        <div class="ca_img_w">
+          {img(r['card'], r['name'], 'ca_img')}
+          <span class="ca_badge">{r['count']}</span>
+        </div>
         <div class="ca_line_w"><div class="ca_line"></div></div>
         <div class="ca_name">{r['name']}</div>
         <p class="ca_desc">{r['short']}</p>
@@ -342,6 +345,10 @@ def build():
       <svg class="s_off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
       <svg class="s_on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
     </button>
+  </div>
+  <div class="hero_telemetry">
+    <span class="hero_telemetry_dot"></span>
+    <span>27.0167° N, 75.8833° E · 485M ELEVATION · ARAVALLI RANGE</span>
   </div>
   <div class="h_p">
     <div class="d_y">
@@ -421,9 +428,59 @@ def build():
       </div>
     </div>
     <div class="camp_track">{room_cards}</div>
+    <div class="slider_progress_w" aria-hidden="true">
+      <div class="slider_progress_bar"></div>
+    </div>
   </section>
 
-  <!-- Section 4: Sticky Weddings Story with Parallax Gallery -->
+  <!-- Section 4: Architectural Experience Pillars (Interactive Accordion) -->
+  <section class="pillars_section" id="experiences">
+    <div class="pillars_header">
+      <div class="d_y"><span class="label">Living Heritage</span></div>
+      <div class="d_y"><h2 class="ca_title" style="margin-top:12px">Architectural Grandeur &amp; Royal Pursuits</h2></div>
+      <div class="d_y"><p class="ca_text" style="margin-top:14px">Immerse yourself in authentic Rajasthani craftsmanship, imperial gastronomy, equestrian safaris and storybook celebrations against the ancient Aravalli ridges.</p></div>
+    </div>
+    <div class="pillars_accordion">
+      <div class="pillar_item is-active" data-cursor="EXPLORE">
+        {img('2021/05/jslide1.jpg', 'Hand-Carved Jharokas Architecture', 'pillar_img', True)}
+        <div class="pillar_scrim"></div>
+        <div class="pillar_content">
+          <span class="pillar_num">01 / ARCHITECTURE</span>
+          <h3 class="pillar_title">Carved Jharokas</h3>
+          <p class="pillar_text">Intricately carved sandstone arches and monarchical balconies that frame morning mist rising over the rugged mountain passes.</p>
+        </div>
+      </div>
+      <div class="pillar_item" data-cursor="SAVOUR">
+        {img('2021/05/dining-01.jpg', 'Swarn Mahal Fine Dining', 'pillar_img')}
+        <div class="pillar_scrim"></div>
+        <div class="pillar_content">
+          <span class="pillar_num">02 / GASTRONOMY</span>
+          <h3 class="pillar_title">Swarn Mahal Dining</h3>
+          <p class="pillar_text">Regal banquets prepared by royal khansamas featuring centuries-old Rajput recipes, served amidst fine tapestry and classical melody.</p>
+        </div>
+      </div>
+      <div class="pillar_item" data-cursor="SAFARI">
+        {img('2021/05/jeep-safari.jpg', 'Aravalli Wilderness & Safaris', 'pillar_img')}
+        <div class="pillar_scrim"></div>
+        <div class="pillar_content">
+          <span class="pillar_num">03 / WILDERNESS</span>
+          <h3 class="pillar_title">Aravalli Safaris</h3>
+          <p class="pillar_text">Open-jeep excursions, Marwari equestrian trails and guided starlight walks across the timeless countryside of Amer.</p>
+        </div>
+      </div>
+      <div class="pillar_item" data-cursor="CELEBRATE">
+        {img('2021/06/g10.jpg', 'Royal Palace Weddings', 'pillar_img')}
+        <div class="pillar_scrim"></div>
+        <div class="pillar_content">
+          <span class="pillar_num">04 / CELEBRATIONS</span>
+          <h3 class="pillar_title">Palace Weddings</h3>
+          <p class="pillar_text">Grand royal celebrations beneath starlit amphitheaters, illuminated havelis, fragrant rose petals and the resonance of Rajasthani folk musicians.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Sticky Weddings Story with Parallax Gallery -->
   <section class="story_s" id="weddings">
     <div class="story_p">
       <div class="story_stck">

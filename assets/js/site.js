@@ -1,6 +1,7 @@
 /* =========================================================
-   The Vijayran Palace — Sujan Motion & Interaction Engine
-   Lenis Smooth Scroll + GSAP ScrollTrigger + Sujan Motion DNA
+   The Vijayran Palace — Luxury Heritage Motion Engine
+   Bespoke Luxury Motion & Interaction System
+   Lenis + GSAP ScrollTrigger + Magnetic Cursor + 3D Tilt
    ========================================================= */
 
 (() => {
@@ -9,12 +10,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
 
-  /* ---------- Lenis Smooth Scroll ---------- */
+  /* ---------- Lenis Smooth Scroll Engine ---------- */
   let lenis = null;
   if (window.Lenis && !reduce) {
     lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95
@@ -34,7 +36,7 @@
     }
   }
 
-  /* Internal anchor scroll */
+  /* Internal anchor smooth scroll */
   $$('a[href^="#"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       const href = a.getAttribute('href');
@@ -50,15 +52,101 @@
     });
   });
 
-  /* ---------- Header Scroll Behavior ---------- */
+  /* ---------- Bespoke Magnetic Luxury Cursor ---------- */
+  if (!isTouch && !reduce) {
+    const cursor = document.createElement('div');
+    cursor.className = 'lux_cursor';
+    const ring = document.createElement('div');
+    ring.className = 'lux_cursor_ring';
+    const label = document.createElement('span');
+    label.className = 'lux_cursor_label';
+    label.textContent = '';
+    ring.appendChild(label);
+    document.body.appendChild(cursor);
+    document.body.appendChild(ring);
+
+    let mouse = { x: -100, y: -100 };
+    let ringPos = { x: -100, y: -100 };
+
+    window.addEventListener('pointermove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      cursor.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
+    }, { passive: true });
+
+    const tick = () => {
+      ringPos.x += (mouse.x - ringPos.x) * 0.16;
+      ringPos.y += (mouse.y - ringPos.y) * 0.16;
+      ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    const setupCursorTriggers = () => {
+      // Suite cards
+      $$('.camp_card').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          ring.classList.add('is-hover');
+          label.textContent = 'EXPLORE ↗';
+        });
+        card.addEventListener('mouseleave', () => {
+          ring.classList.remove('is-hover');
+          label.textContent = '';
+        });
+      });
+
+      // Experience Pillars
+      $$('.pillar_item').forEach((pillar) => {
+        pillar.addEventListener('mouseenter', () => {
+          ring.classList.add('is-hover');
+          label.textContent = 'DISCOVER';
+        });
+        pillar.addEventListener('mouseleave', () => {
+          ring.classList.remove('is-hover');
+          label.textContent = '';
+        });
+      });
+
+      // Ribbon reel
+      const ribbon = $('.bottom_image_ribbon');
+      if (ribbon) {
+        ribbon.addEventListener('mouseenter', () => {
+          ring.classList.add('is-hover');
+          label.textContent = 'DRAG';
+        });
+        ribbon.addEventListener('mouseleave', () => {
+          ring.classList.remove('is-hover');
+          label.textContent = '';
+        });
+      }
+
+      // Buttons and links
+      $$('button, .main_b, .d_b_w, .l_b_w, .y_b_w, .nav_logo, .menu_trigger').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          ring.style.borderColor = 'var(--sujan-gold)';
+          ring.style.transform += ' scale(1.15)';
+        });
+        btn.addEventListener('mouseleave', () => {
+          ring.style.borderColor = '';
+        });
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupCursorTriggers);
+    } else {
+      setupCursorTriggers();
+    }
+  }
+
+  /* ---------- Header Glass & Scroll Behavior ---------- */
   const header = $('.g_nav_w');
   const hero = $('.hero_s');
 
   const onScroll = () => {
     const y = window.scrollY || window.pageYOffset;
     if (header) {
-      header.classList.toggle('scrolled', y > 30);
-      header.classList.toggle('has-bg', !hero || y > 350);
+      header.classList.toggle('has-bg', !hero || y > 280);
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -118,13 +206,13 @@
     });
   }
 
-  /* ---------- Sujan Motion: Line Reveals & Parallax ---------- */
+  /* ---------- Bespoke Motion: GSAP ScrollTrigger + Perspective Reveals ---------- */
   if (window.gsap && !reduce) {
-    // Hero video smooth scale on scroll
+    // 1. Hero Aperture & Video Scaling
     const mainVideo = $('.main_video');
     if (mainVideo && hero) {
       gsap.to(mainVideo, {
-        scale: 1.25,
+        scale: 1.2,
         ease: 'none',
         scrollTrigger: {
           trigger: hero,
@@ -134,49 +222,53 @@
         }
       });
 
-      // Hero text fade and lift
-      gsap.to('.h_p, .scroll_cue, .sound_trigger', {
+      // Hero text lift and fade
+      gsap.to('.h_p, .hero_telemetry, .scroll_cue, .sound_trigger', {
         opacity: 0,
-        y: -30,
+        y: -40,
         ease: 'none',
         scrollTrigger: {
           trigger: hero,
           start: 'top top',
-          end: '60% top',
+          end: '65% top',
           scrub: true
         }
       });
     }
 
-    // Sujan line-masked reveal (.d_y > *)
+    // 2. Line & Heading Perspective Reveals (.d_y > *)
     $$('.d_y > *').forEach((el) => {
       gsap.fromTo(
         el,
-        { yPercent: 105, opacity: 0.2 },
+        { yPercent: 105, opacity: 0.15 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 1.1,
+          duration: 1.15,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: el.parentElement,
-            start: 'top 90%',
-            once: true
+            start: 'top 88%',
+            once: true,
+            onEnter: () => {
+              const flourish = el.closest('.flourish_draw') || el.querySelector('.flourish_draw');
+              flourish?.classList.add('active');
+            }
           }
         }
       );
     });
 
-    // Certification quote banner parallax zoom
+    // 3. Parallax Quote Banner
     const certImg = $('.c_img');
     const certSection = $('.certification_s');
     if (certImg && certSection) {
       gsap.fromTo(
         certImg,
-        { yPercent: -8, scale: 1.0 },
+        { yPercent: -10, scale: 1.0 },
         {
-          yPercent: 8,
-          scale: 1.15,
+          yPercent: 10,
+          scale: 1.14,
           ease: 'none',
           scrollTrigger: {
             trigger: certSection,
@@ -188,22 +280,22 @@
       );
     }
 
-    // Sticky story section parallax images
+    // 4. Sticky Story Section with Multi-Plane Parallax
     const mm = gsap.matchMedia();
     mm.add('(min-width: 961px)', () => {
-      $$('.story_items').forEach((item, idx) => {
+      $$('.story_items').forEach((item) => {
         const speed = parseFloat(item.dataset.speed || 1.0);
         gsap.fromTo(
           item,
-          { y: 80 * speed },
+          { y: 90 * speed },
           {
-            y: -100 * speed,
+            y: -110 * speed,
             ease: 'none',
             scrollTrigger: {
               trigger: item,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.5
+              scrub: 0.6
             }
           }
         );
@@ -227,32 +319,60 @@
         }
       });
     });
-  } else {
-    // Fallback reveal via IntersectionObserver
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.style.transform = 'none';
-          en.target.style.opacity = '1';
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.1 });
+  }
 
-    $$('.d_y > *').forEach((el) => {
-      el.style.transform = 'translateY(40px)';
-      el.style.opacity = '0';
-      el.style.transition = 'transform 0.9s cubic-bezier(0.2,0.7,0.2,1), opacity 0.9s';
-      io.observe(el);
+  /* ---------- 3D Tilt Perspective Cards with Specular Highlight ---------- */
+  if (!isTouch && !reduce) {
+    $$('.camp_card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-8px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
     });
   }
 
-  /* ---------- Draggable Card Track (Stays) ---------- */
-  $$('.camp_track').forEach((track) => {
+  /* ---------- Interactive Experience Pillars (Accordion Showcase) ---------- */
+  const pillars = $$('.pillar_item');
+  pillars.forEach((pillar) => {
+    pillar.addEventListener('mouseenter', () => {
+      pillars.forEach((p) => p.classList.remove('is-active'));
+      pillar.classList.add('is-active');
+    });
+    pillar.addEventListener('click', () => {
+      pillars.forEach((p) => p.classList.remove('is-active'));
+      pillar.classList.add('is-active');
+    });
+  });
+
+  /* ---------- Signature Stays Drag Track & Interactive Progress ---------- */
+  const track = $('.camp_track');
+  const progressBar = $('.slider_progress_bar');
+
+  if (track) {
     let isDown = false;
     let startX = 0;
     let scrollLeft = 0;
     let moved = 0;
+
+    const updateProgress = () => {
+      if (!progressBar) return;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+      const progress = (track.scrollLeft / maxScroll) * 100;
+      progressBar.style.transform = `translateX(${progress * 2.8}%)`;
+    };
+
+    track.addEventListener('scroll', updateProgress, { passive: true });
 
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse') return;
@@ -269,6 +389,7 @@
       const dx = e.clientX - startX;
       moved = Math.max(moved, Math.abs(dx));
       track.scrollLeft = scrollLeft - dx;
+      updateProgress();
     });
 
     window.addEventListener('pointerup', () => {
@@ -284,9 +405,9 @@
         e.stopPropagation();
       }
     }, true);
-  });
+  }
 
-  /* ---------- Live Weather (Open-Meteo API for Kukas, Jaipur) ---------- */
+  /* ---------- Live Weather Observatory (Kukas, Jaipur) ---------- */
   const LAT = 27.0167;
   const LON = 75.8833;
 
@@ -331,11 +452,6 @@
       const desc = getWeatherDesc(c.weather_code);
       const icon = getWeatherIcon(c.weather_code, c.is_day);
 
-      // Top bar chip
-      const chip = $('[data-wx-chip]');
-      if (chip) chip.innerHTML = `<span>Jaipur · ${temp}°C ${desc}</span>`;
-
-      // Weather Card
       const card = $('.wx_card');
       if (card) {
         const iconEl = card.querySelector('.wx_icon');
@@ -375,10 +491,7 @@
           }).join('');
         }
       }
-    } catch (_) {
-      const chip = $('[data-wx-chip]');
-      if (chip) chip.innerHTML = `<span>Jaipur · Kukas</span>`;
-    }
+    } catch (_) {}
   };
 
   loadWeather();
