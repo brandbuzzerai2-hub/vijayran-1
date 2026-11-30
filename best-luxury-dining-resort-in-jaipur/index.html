@@ -10,92 +10,45 @@
 <meta property="og:title" content="Dining | The Vijayran Palace">
 <meta property="og:description" content="Fine dining at Swarn Mahal.">
 <meta property="og:url" content="https://www.royalquestresorts.com/best-luxury-dining-resort-in-jaipur/">
-<link rel="icon" href="../media/wp-content/uploads/2022/07/logo3.png">
-<link rel="apple-touch-icon" href="../media/wp-content/uploads/2022/07/logo3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/img/logo-gold.svg">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
-<nav class="g_nav_w">
-  <div class="nav_bar">
-    <button class="menu_trigger" aria-label="Open menu">
-      <div class="menu_lines"><span></span><span></span><span></span></div>
-      <span>Menu</span>
+<header id="hd">
+  <div class="hl">
+    <button class="mb" onclick="ov.classList.add('open')" aria-label="Open navigation menu">
+      <i></i><span>Menu</span>
     </button>
-    <a class="nav_logo" href="../" aria-label="The Vijayran Palace Home">
-      <span class="nav_logo_text">THE VIJAYRAN PALACE</span>
-      <span class="nav_logo_sub">BY ROYAL QUEST RESORTS</span>
-    </a>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+  </div>
+  <a class="logo" href="../" aria-label="The Vijayran Palace Home">
+    <img src="../assets/img/logo-gold.svg" alt="The Vijayran Palace By Royal Quest Resorts">
+  </a>
+  <div class="hr">
     <div class="book_wrapper">
-      <button class="main_b book_btn" aria-haspopup="true">
-        <div class="d_y_button">
-          <span>Book Now</span>
-          <span class="ab" aria-hidden="true">Book Now</span>
-        </div>
-        <svg class="b_arrow" viewBox="0 0 10 6" fill="none" stroke="currentColor"><path d="M1 1l4 4 4-4"/></svg>
-      </button>
-      <div class="book_dropdown">
-        <a href="https://www.swiftbook.io/inst/#home?propertyId=622MTqtrrTvISYL6ULEQBTI2zhv8o6h6TcrQI2OTA=&JDRN=Y" target="_blank" rel="noopener">Book a Stay<small>Check rates &amp; availability</small></a>
-        <a href="../best-destination-wedding-venues-in-jaipur/#enquire">Plan a Wedding / Event<small>Send an enquiry</small></a>
-        <a href="../resort-near-jaipur-for-day-outing/">Day Outing Packages<small>Pool, high tea &amp; dinner</small></a>
-        <a href="tel:+919999822609">Call Reservations<small>+91 99998 22609</small></a>
-      </div>
+      <a class="btn" href="https://www.swiftbook.io/inst/#home?propertyId=622MTqtrrTvISYL6ULEQBTI2zhv8o6h6TcrQI2OTA=&JDRN=Y" target="_blank" rel="noopener">Reserve</a>
     </div>
   </div>
-</nav>
+</header>
 
-<div class="g_nav_open" aria-hidden="true">
-  <div class="nav_cards_row">
-    <a class="nav_card_item" href="../accommodation/">
-      <div class="nc_img_wrap"><img src="../media/wp-content/uploads/2021/04/Villa-Master-Room.jpg" data-live="https://www.royalquestresorts.com/wp-content/uploads/2021/04/Villa-Master-Room.jpg" onerror="if(this.dataset.live){this.src=this.dataset.live;this.removeAttribute('data-live')}" alt="Accommodation" loading="lazy" decoding="async">
-        <div class="nc_line"></div>
-      </div>
-      <div class="nc_title">Accommodation</div>
-      <div class="nc_label">35 Villas, Haveli Suites &amp; Rooms</div>
-    </a>
-    <a class="nav_card_item" href="../best-destination-wedding-venues-in-jaipur/">
-      <div class="nc_img_wrap"><img src="../media/wp-content/uploads/2021/06/g10.jpg" data-live="https://www.royalquestresorts.com/wp-content/uploads/2021/06/g10.jpg" onerror="if(this.dataset.live){this.src=this.dataset.live;this.removeAttribute('data-live')}" alt="Destination Weddings" loading="lazy" decoding="async">
-        <div class="nc_line"></div>
-      </div>
-      <div class="nc_title">Weddings</div>
-      <div class="nc_label">Palace Grandeur &amp; Celebrations</div>
-    </a>
-    <a class="nav_card_item" href="../yoga-spa-pool-luxury-resort-jaipur-rajasthan/">
-      <div class="nc_img_wrap"><img src="../media/wp-content/uploads/2021/06/ambertallpool-img.jpg" data-live="https://www.royalquestresorts.com/wp-content/uploads/2021/06/ambertallpool-img.jpg" onerror="if(this.dataset.live){this.src=this.dataset.live;this.removeAttribute('data-live')}" alt="Experiences" loading="lazy" decoding="async">
-        <div class="nc_line"></div>
-      </div>
-      <div class="nc_title">Experiences</div>
-      <div class="nc_label">Culture, Safaris &amp; Wellness</div>
-    </a>
+<nav class="ov" id="ov" aria-label="Fullscreen Navigation">
+  <button class="mb x" onclick="ov.classList.remove('open')" aria-label="Close navigation">Close ✕</button>
+  <div class="l">
+    <a href="../accommodation/">Stays</a>
+    <a href="../#palace">The Palace</a>
+    <a href="../#day">A Day at the Palace</a>
+    <a href="../best-destination-wedding-venues-in-jaipur/">Weddings &amp; Events</a>
+    <a href="../#territory">Heritage Territory</a>
+    <a href="../resort-near-jaipur-for-day-outing/">Day Outing</a>
+    <a href="../get-in-touch-resort-in-kukas-jaipur/">Contact</a>
   </div>
-  <div class="nav_links_grid">
-    <div class="nav_links_left">
-      <div class="nav_col">
-        <h4>Stay</h4>
-        <a href="../presidential-villas/">Presidential Villas</a>
-        <a href="../terrace-haveli-suites/">Terrace Haveli Suites</a>
-        <a href="../courtyard-haveli-suites/">Courtyard Haveli Suites</a>
-        <a href="../balcony-haveli-suites/">Balcony Haveli Suites</a>
-        <a href="../jharoka-haveli-suites-2/">Jharoka Haveli Suites</a>
-        <a href="../haveli-room-twin-bed/">Haveli Room Twin Bed</a>
-      </div>
-      <div class="nav_col">
-        <h4>Experience</h4>
-        <a href="../yoga-spa-pool-luxury-resort-jaipur-rajasthan/">Activities</a>
-        <a href="../top-holiday-resort-in-jaipur-for-family/">Attractions</a>
-        <a href="../best-luxury-dining-resort-in-jaipur/">Dining</a>
-        <a href="../heritage-wedding-resort-jaipur-rajasthan/">Gallery</a>
-      </div>
-    </div>
-    <div class="nav_links_right">
-      <a href="../best-destination-wedding-venues-in-jaipur/"><span>Wedding</span> →</a>
-      <a href="../resort-near-jaipur-for-day-outing/"><span>Day Outing</span> →</a>
-      <a href="../get-in-touch-resort-in-kukas-jaipur/"><span>Get In Touch</span> →</a>
-      <a href="../covid19/"><span>Covid-19 Safety</span> →</a>
-    </div>
-  </div>
-</div>
+  <div class="r" style="background:#c8b79b url(../assets/img/Main-Gate.jpg) center/cover"></div>
+</nav>
 <main id="main">
-<div style='padding:140px var(--pad) 80px'><span class='label'>Culinary</span><h1 style='font-size:48px;margin:16px 0 24px'>Dining</h1><p style='max-width:64ch;font-size:16px;line-height:1.7'>Our restaurant speaks of a bygone regal era through tastefully decorated interiors, fine tapestry and exquisite miniature artwork.</p></div>
+<div style='padding:140px var(--g) 80px;max-width:1200px;margin:0 auto'><p class='lab'>Culinary</p><h1 style='font-size:48px;margin:16px 0 24px'>Dining</h1><p style='max-width:64ch;font-size:16px;line-height:1.75;color:var(--soft)'>Our restaurant speaks of a bygone regal era through tastefully decorated interiors, fine tapestry and exquisite miniature artwork.</p></div>
 </main>
 
 <section class="bottom_image_ribbon" aria-label="Palace Gallery Ribbon">
@@ -109,70 +62,37 @@
   </div>
 </section>
 
-<footer class="footer_s">
-  <div class="footer_top_bar">
-    <div class="footer_logo">
-      <img src="../media/wp-content/uploads/2022/07/logo3.png" alt="Royal Quest Resorts Crest" width="90" height="96">
-    </div>
-    <div class="footer_awards">
-      <img src="../assets/img/tripadvisor.svg" alt="Tripadvisor">
-      <div>
-        <b>4.5 of 5</b>
-        <span>Tripadvisor · based on 284 reviews</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer_grid">
-    <div class="footer_col">
-      <h4>Resort Address</h4>
-      <p class="lbl">Jaipur Office</p>
-      <p>The Vijayran Palace By Royal Quest Resorts<br>NH-8, Kukas, Village Kacherawala, Jaipur, Rajasthan, India, 302028.</p>
-      <p class="lbl">Reservation For</p>
-      <p>Room: <a class="wipe_link" href="tel:+919999822609">9999822609<span class="f_line"></span></a><br>
-         Wedding/Event: <a class="wipe_link" href="tel:+919999163809">9999163809<span class="f_line"></span></a><br>
-         Email: <a class="wipe_link" href="mailto:resv@royalquestresorts.com">resv@royalquestresorts.com<span class="f_line"></span></a></p>
-      <div style="margin-top:20px">
-        <a class="l_b_w white" href="../get-in-touch-resort-in-kukas-jaipur/">
-          <div class="d_y_button"><span>Contact Us</span><span class="ab">Contact Us</span></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="footer_col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a class="f_link" href="../about-us-luxury-resort-of-jaipur/">About us<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../best-destination-wedding-venues-in-jaipur/">Destination Wedding<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../yoga-spa-pool-luxury-resort-jaipur-rajasthan/">Resort Activities<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../best-luxury-dining-resort-in-jaipur/">Luxury Dining<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../resort-near-jaipur-for-day-outing/">Day Outing Resort<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../terms-and-conditions/">Terms &amp; Conditions<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../career/">Career<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../faq/">FAQ<span class="f_line"></span></a></li>
-        <li><a class="f_link" href="../covid19/">Covid-19 Safety<span class="f_line"></span></a></li>
-      </ul>
-    </div>
-
-    <div class="footer_col">
-      <h4>Stay Connected With Vijayran</h4>
-      <form class="footer_form" onsubmit="event.preventDefault(); this.innerHTML='<p>Thank you for subscribing.</p>';">
-        <input type="email" required placeholder="EMAIL ADDRESS" aria-label="Email address">
-        <small>Receive news of seasonal packages, royal celebrations and offers from The Vijayran Palace. You may unsubscribe at any time.</small>
-        <label><input type="checkbox" required> I accept the Terms &amp; Conditions</label>
-        <div>
-          <button class="main_b" type="submit" style="height:2.8rem;padding:0 1.6rem">
-            <div class="d_y_button"><span>Sign Up</span><span class="ab">Sign Up</span></div>
-          </button>
-        </div>
+<footer id="contact" style="background:var(--ink);color:var(--bg);padding:110px var(--g) 36px">
+  <div class="fg" style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:60px;padding-bottom:70px;border-bottom:1px solid rgba(243,238,231,.18)">
+    <div>
+      <p class="lab" style="color:rgba(243,238,231,.55)">Contact</p>
+      <h2 class="sp" style="font-size:clamp(34px,3.6vw,56px);font-weight:200;max-width:480px;margin-top:14px;color:var(--bg)">Let us plan your <span style="color:var(--gold)">stay</span></h2>
+      <form class="nl" onsubmit="event.preventDefault(); this.innerHTML='<p style='color:var(--gold);padding:12px 0'>Thank you for subscribing.</p>';">
+        <input type="email" required placeholder="Stay connected with Vijayran" aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <div class="footer_socials"><a href="https://instagram.com/vijayranresorts?utm_medium=copy_link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a><a href="https://www.facebook.com/vijayranresorts/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.6 2 11 3.9 11 5.9V8H9v3h2v11h3V11h2.4l.6-3z"/></svg></a><a href="https://in.pinterest.com/vijayranresorts/_created/" aria-label="Pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.2 2C6.7 2 4 5.9 4 9.2c0 2 .8 3.7 2.3 4.4.3.1.5 0 .6-.3l.2-.9c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.8 6-5.8 3.3 0 5.1 2 5.1 4.7 0 3.5-1.6 6.5-3.9 6.5-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.2 1.1-4.3 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9L7.5 18c-.4 1.8-.1 4 0 4.2 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.4l.7-2.8c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.3C18.7 5 16.1 2 12.2 2z"/></svg></a><a href="https://www.youtube.com/channel/UCkOLuu3C4PpCjX_KS8nZ5zg" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 8.2s-.2-1.6-.9-2.3c-.8-.9-1.8-.9-2.2-1C15.8 4.7 12 4.7 12 4.7s-3.8 0-6.9.2c-.4.1-1.4.1-2.2 1C2.2 6.6 2 8.2 2 8.2S1.8 10 1.8 12v1.7c0 1.8.2 3.6.2 3.6s.2 1.6.9 2.3c.8.9 1.9.9 2.4 1 1.7.2 6.7.2 6.7.2s3.8 0 6.9-.3c.4 0 1.4-.1 2.2-1 .7-.7.9-2.3.9-2.3s.2-1.8.2-3.6V12c0-1.9-.2-3.8-.2-3.8zM9.9 15.3V8.9l6 3.2z"/></svg></a><a href="https://twitter.com/vijayranresorts" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
+    </div>
+    <div>
+      <p class="lab" style="color:rgba(243,238,231,.55)">Reservations</p>
+      <a href="mailto:resv@royalquestresorts.com">resv@royalquestresorts.com</a>
+      <a href="tel:+919999822609">+91 99998 22609</a>
+      <a href="https://www.swiftbook.io/inst/#home?propertyId=622MTqtrrTvISYL6ULEQBTI2zhv8o6h6TcrQI2OTA=&JDRN=Y" target="_blank" rel="noopener" style="color:var(--gold);margin-top:16px;display:inline-block">Book Online →</a>
+    </div>
+    <div>
+      <p class="lab" style="color:rgba(243,238,231,.55)">Weddings &amp; events</p>
+      <a href="mailto:sales@royalquestresorts.com">sales@royalquestresorts.com</a>
+      <a href="tel:+919999163809">+91 9999163809</a>
+      <a href="../best-destination-wedding-venues-in-jaipur/" style="color:var(--gold);margin-top:16px;display:inline-block">Plan Celebration →</a>
+    </div>
+    <div>
+      <p class="lab" style="color:rgba(243,238,231,.55)">Address</p>
+      <p>NH-8, Kukas, Village Kacherawala, Jaipur, Rajasthan 302028, India</p>
+      <div style="margin-top:20px;display:flex;gap:14px"><a href="https://instagram.com/vijayranresorts?utm_medium=copy_link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a><a href="https://www.facebook.com/vijayranresorts/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.6 2 11 3.9 11 5.9V8H9v3h2v11h3V11h2.4l.6-3z"/></svg></a><a href="https://in.pinterest.com/vijayranresorts/_created/" aria-label="Pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.2 2C6.7 2 4 5.9 4 9.2c0 2 .8 3.7 2.3 4.4.3.1.5 0 .6-.3l.2-.9c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.8 6-5.8 3.3 0 5.1 2 5.1 4.7 0 3.5-1.6 6.5-3.9 6.5-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.2 1.1-4.3 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9L7.5 18c-.4 1.8-.1 4 0 4.2 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.4l.7-2.8c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.3C18.7 5 16.1 2 12.2 2z"/></svg></a><a href="https://www.youtube.com/channel/UCkOLuu3C4PpCjX_KS8nZ5zg" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 8.2s-.2-1.6-.9-2.3c-.8-.9-1.8-.9-2.2-1C15.8 4.7 12 4.7 12 4.7s-3.8 0-6.9.2c-.4.1-1.4.1-2.2 1C2.2 6.6 2 8.2 2 8.2S1.8 10 1.8 12v1.7c0 1.8.2 3.6.2 3.6s.2 1.6.9 2.3c.8.9 1.9.9 2.4 1 1.7.2 6.7.2 6.7.2s3.8 0 6.9-.3c.4 0 1.4-.1 2.2-1 .7-.7.9-2.3.9-2.3s.2-1.8.2-3.6V12c0-1.9-.2-3.8-.2-3.8zM9.9 15.3V8.9l6 3.2z"/></svg></a><a href="https://twitter.com/vijayranresorts" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
     </div>
   </div>
-
-  <div class="footer_bot_bar">
-    <span>Copyright © <span data-year>2026</span> Royal Quest Resorts. All Rights Reserved.</span>
-    <span>Website Designed &amp; Promoted By: <a href="https://digitalmarketingrajasthan.com/" target="_blank" rel="noopener">Digital Marketing Rajasthan</a></span>
+  <div class="fb" style="display:flex;justify-content:space-between;align-items:end;gap:40px;padding-top:60px;flex-wrap:wrap">
+    <img src="../assets/img/logo-white.svg" alt="The Vijayran Palace" style="height:56px">
+    <p style="font-size:12px;color:rgba(243,238,231,.5)">© 2026 Royal Quest Resorts. All rights reserved. The Vijayran Palace · Kukas, Jaipur</p>
   </div>
 </footer>
 <script src="../assets/js/vendor/gsap.min.js"></script>

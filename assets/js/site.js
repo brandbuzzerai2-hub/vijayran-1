@@ -508,3 +508,187 @@
     el.textContent = new Date().getFullYear();
   });
 })();
+
+
+
+/* ---------- Authentic Landing Page Motion & Interaction Architecture ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Split-word text reveals
+  function splitWords(el) {
+    let i = 0;
+    (function w(n) {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) {
+              f.appendChild(document.createTextNode(' '));
+              return;
+            }
+            const a = document.createElement('span');
+            a.className = 'w';
+            const b = document.createElement('span');
+            b.textContent = t;
+            b.style.setProperty('--i', i++);
+            a.appendChild(b);
+            f.appendChild(a);
+          });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1) w(c);
+      });
+    })(el);
+  }
+  document.querySelectorAll('.sp').forEach(splitWords);
+
+  // 2. SVG mask path generation for pen sketch
+  const g = document.getElementById('skg');
+  const NS = 'http://www.w3.org/2000/svg';
+  if (g) {
+    let k = 0;
+    for (let y = 20; y < 800; y += 58, k++) {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', k % 2 ? `M 1536 ${y + 26} L -160 ${y - 26}` : `M -160 ${y + 26} L 1536 ${y - 26}`);
+      p.setAttribute('pathLength', '1');
+      p.style.setProperty('--k', k);
+      g.appendChild(p);
+    }
+  }
+
+  // 3. Counter animations
+  function cnt(el) {
+    const to = parseFloat(el.dataset.c);
+    const dec = (el.dataset.c.split('.')[1] || '').length;
+    const suf = el.textContent.replace(/[\d.]+/, '');
+    const t0 = performance.now();
+    (function f(t) {
+      const p = Math.min(1, (t - t0) / 1800);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (to * e).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+
+  // 4. Reveal triggers on IntersectionObserver
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    const t = x.target;
+    t.classList.add('in');
+    if (t.id === 'skw') t.classList.add('draw');
+    if (t.dataset.c) cnt(t);
+    io.unobserve(t);
+  }), { threshold: .05 });
+
+  document.querySelectorAll('.sp, .rv, .fr, #skw, [data-c]').forEach(e => io.observe(e));
+  document.querySelectorAll('.cd, .cp, .vl > div').forEach((e, i) => {
+    if (!e.classList.contains('rv')) {
+      e.classList.add('rv');
+      e.style.setProperty('--rd', (i % 4) * .1 + 's');
+      io.observe(e);
+    }
+  });
+
+  // Fallback reveal
+  setTimeout(() => document.querySelectorAll('.fr, .rv, .sp').forEach(e => e.classList.add('in')), 6000);
+
+  // 5. Chapters accordion & sticky image stage
+  const cb = document.querySelectorAll('#cl button');
+  const sg = document.querySelectorAll('#stg div');
+  cb.forEach((b, i) => {
+    const go = () => {
+      cb.forEach((x, j) => x.classList.toggle('on', j === i));
+      sg.forEach((x, j) => x.classList.toggle('on', j === j ? (j === i) : false));
+    };
+    b.onmouseenter = go;
+    b.onclick = go;
+  });
+
+  // 6. Day strip horizontal accordion
+  const its = document.querySelectorAll('#strip .it');
+  its.forEach(it => {
+    const go = () => its.forEach(x => x.classList.toggle('on', x === it));
+    it.onmouseenter = go;
+    it.onclick = go;
+  });
+
+  // 7. Pinned horizontal scroll rail for Stays
+  const sc = document.getElementById('sc');
+  const pb = document.getElementById('pb');
+  const stg0 = document.getElementById('stays');
+  if (sc && pb && stg0) {
+    const sp = () => {
+      const m = sc.scrollWidth - sc.clientWidth;
+      pb.style.width = (20 + 80 * (m ? sc.scrollLeft / m : 0)) + '%';
+    };
+    sc.addEventListener('scroll', sp, { passive: true });
+    sp();
+
+    let trv = 0;
+    const pin = () => {
+      if (window.innerWidth <= 900) {
+        stg0.style.height = '';
+        return;
+      }
+      trv = Math.max(0, sc.scrollWidth - sc.clientWidth);
+      stg0.style.height = (window.innerHeight + trv) + 'px';
+      mv();
+    };
+    const mv = () => {
+      if (window.innerWidth <= 900 || !trv) return;
+      const r = stg0.getBoundingClientRect();
+      const q = Math.min(1, Math.max(0, -r.top / trv));
+      sc.scrollLeft = q * trv;
+    };
+    window.addEventListener('scroll', mv, { passive: true });
+    window.addEventListener('resize', pin);
+    window.addEventListener('load', pin);
+    pin();
+
+    // Mouse drag
+    let dn = 0, sx = 0, sl = 0;
+    sc.addEventListener('mousedown', e => {
+      dn = 1;
+      sx = e.pageX;
+      sl = sc.scrollLeft;
+      sc.classList.add('dn');
+    });
+    window.addEventListener('mouseup', () => {
+      dn = 0;
+      sc.classList.remove('dn');
+    });
+    window.addEventListener('mousemove', e => {
+      if (dn) {
+        e.preventDefault();
+        sc.scrollLeft = sl - (e.pageX - sx);
+      }
+    });
+    sc.addEventListener('dragstart', e => e.preventDefault());
+  }
+
+  // 8. Header shadow & Parallax shift
+  let tk = 0;
+  const hd = document.getElementById('hd');
+  function onScroll() {
+    if (tk) return;
+    tk = requestAnimationFrame(() => {
+      tk = 0;
+      if (hd) hd.classList.toggle('sh', window.scrollY > 10);
+      const vh = window.innerHeight;
+      document.querySelectorAll('.ph:not(.cd .ph) .pi').forEach(p => {
+        if (p.style.backgroundSize === 'contain') return;
+        const r = p.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        p.style.transform = `translateY(${(r.top + r.height / 2 - vh / 2) * -.06}px)`;
+      });
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 9. Overlay menu navigation
+  const ov = document.getElementById('ov');
+  if (ov) {
+    document.querySelectorAll('.ov a').forEach(a => a.onclick = () => ov.classList.remove('open'));
+    window.addEventListener('keydown', e => e.key === 'Escape' && ov.classList.remove('open'));
+  }
+});
