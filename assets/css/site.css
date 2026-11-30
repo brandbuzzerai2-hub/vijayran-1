@@ -2533,3 +2533,68 @@ section.lp_section {
   .fr:after { display: none; }
   #skg path { stroke-dashoffset: 0 !important; }
 }
+
+
+
+/* Footer Polish from Reference Landing Page */
+.fg {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 70px;
+  border-bottom: 1px solid rgba(243,238,231,.18);
+}
+.fg h2 {
+  font-size: clamp(34px, 3.6vw, 56px);
+  font-weight: 200;
+  max-width: 480px;
+}
+.fg a, .fg p {
+  display: block;
+  color: rgba(243,238,231,.85);
+  font-size: 14.5px;
+  margin-top: 10px;
+}
+.fg a {
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.fg a:hover {
+  color: var(--gold);
+}
+.nl {
+  display: flex;
+  margin-top: 34px;
+  max-width: 420px;
+  border-bottom: 1px solid rgba(243,238,231,.4);
+}
+.nl input {
+  flex: 1;
+  background: none !important;
+  border: 0 !important;
+  color: var(--bg) !important;
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 0;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.nl input::placeholder {
+  color: rgba(243,238,231,.5);
+}
+.nl button {
+  background: none !important;
+  border: 0 !important;
+  cursor: pointer;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold) !important;
+  padding: 0 0 0 12px;
+  outline: 0;
+}
+.nl button:hover {
+  color: #fff !important;
+}
